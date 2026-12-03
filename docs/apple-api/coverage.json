@@ -401,25 +401,28 @@
       "where": "getAssignedMdm \u00b7 get-assigned-mdm"
     },
     "GET /v1/organizationalUnits": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Organizational Units",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listOrganizationalUnits \u00b7 org-units list, app People"
     },
     "GET /v1/organizationalUnits/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Organizational Unit Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getOrganizationalUnit \u00b7 org-units get, app People"
     },
     "GET /v1/organizationalUnits/{id}/relationships/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Get All User IDs for an Organizational Unit",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listOrganizationalUnitMemberIds \u00b7 org-units members, app People"
     },
     "GET /v1/packages": {
       "status": "done",
@@ -438,39 +441,44 @@
       "where": "getPackage \u00b7 packages get"
     },
     "GET /v1/userGroups": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User Groups",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listUserGroups \u00b7 user-groups list, app People"
     },
     "GET /v1/userGroups/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User Group Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getUserGroup \u00b7 user-groups get, app People"
     },
     "GET /v1/userGroups/{id}/relationships/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User IDs for a User Group",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listUserGroupMemberIds \u00b7 user-groups members, app People"
     },
     "GET /v1/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Users",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listUsers \u00b7 users list, app People"
     },
     "GET /v1/users/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getUser \u00b7 users get, app People"
     },
     "POST /v1/webhookDeliveries": {
       "status": "done",
