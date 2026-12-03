@@ -45,19 +45,35 @@ struct DeviceTable: View {
         KeyPathComparator(\.serialNumber)
     ]
     @State private var sortedDevices: [DeviceAttributes] = []
+    /// Bumped to give the Table a fresh identity instead of letting it diff.
+    @State private var tableGeneration = 0
+
+    /// Row-count change above which the Table is rebuilt rather than updated in place.
+    /// Diffing inserts makes AppKit build a row view for every inserted row (automatic row
+    /// heights), which grows quadratically: clearing a one-row search on a 14k-device org
+    /// hung the main thread for minutes (#46). A fresh table loads only the visible rows.
+    private static let rebuildThreshold = 200
 
     var body: some View {
         Table(sortedDevices, selection: $selection, sortOrder: $sortOrder) {
             group1
             group2
         }
+        .id(tableGeneration)
         .onAppear { sortedDevices = devices.sorted(using: sortOrder) }
         .onChange(of: devices) { _, new in
-            sortedDevices = new.sorted(using: sortOrder)
+            replaceRows(with: new.sorted(using: sortOrder))
         }
         .onChange(of: sortOrder) { _, new in
-            sortedDevices = devices.sorted(using: new)
+            replaceRows(with: devices.sorted(using: new))
         }
+    }
+
+    private func replaceRows(with rows: [DeviceAttributes]) {
+        if abs(rows.count - sortedDevices.count) > Self.rebuildThreshold {
+            tableGeneration &+= 1
+        }
+        sortedDevices = rows
     }
 
     @TableColumnBuilder<DeviceAttributes, KeyPathComparator<DeviceAttributes>>
