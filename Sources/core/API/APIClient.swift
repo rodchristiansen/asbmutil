@@ -10,7 +10,7 @@ import Crypto
 
 public actor APIClient {
     private var token: Token
-    private let creds: Credentials
+    let creds: Credentials
     private let profileName: String
     private let session: URLSession
     /// False keeps the access token in memory only, never touching the stored
@@ -1181,7 +1181,7 @@ public actor APIClient {
 
     /// Extract the `cursor` query parameter from a paging `links.next` URL, for the deployments
     /// that paginate via `links` rather than `meta.paging.nextCursor`.
-    private static func cursor(fromNextLink link: String?) -> String? {
+    static func cursor(fromNextLink link: String?) -> String? {
         guard let link, let comps = URLComponents(string: link) else { return nil }
         return comps.queryItems?.first(where: { $0.name == "cursor" })?.value
     }
@@ -1190,7 +1190,7 @@ public actor APIClient {
 
     /// Webhooks are an Apple Business API feature (2.8+); the School Manager API has no
     /// `/v1/webhooks`, so fail early with a clear message instead of the server's 404.
-    private func requireBusiness(_ feature: String, _ path: String) throws {
+    func requireBusiness(_ feature: String, _ path: String) throws {
         guard creds.scope != "school.api" else {
             throw RuntimeError("\(feature) is an Apple Business API feature (2.8+) and is not available on Apple School Manager tenants. The credential in use (profile '\(profileName)') is a School Manager account, so \(path) returns 404.")
         }
@@ -1381,7 +1381,7 @@ public actor APIClient {
 
     /// Append a fully percent-encoded query to a path. See `auditEventsPath` for why both the
     /// bracketed keys and the values are encoded before `send()` re-parses the string.
-    private static func path(_ base: String, query pairs: [(String, String)]) -> String {
+    static func path(_ base: String, query pairs: [(String, String)]) -> String {
         guard !pairs.isEmpty else { return base }
         let valueAllowed = CharacterSet.urlQueryAllowed.subtracting(.init(charactersIn: "+&=?#[]/"))
         func enc(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: valueAllowed) ?? s }
@@ -1390,11 +1390,15 @@ public actor APIClient {
     }
 
     /// Send a request whose success answer has no body (204 No Content).
-    private func sendExpectingNoContent(method: HTTPMethod, path: String) async throws {
+    func sendExpectingNoContent(method: HTTPMethod, path: String, body: Data? = nil) async throws {
         try await ensureValidToken()
         let url = URL(string: path, relativeTo: Endpoints.base(for: creds.scope))!
         var urlReq = URLRequest(url: url)
         urlReq.httpMethod = method.rawValue
+        if let body {
+            urlReq.httpBody = body
+            urlReq.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        }
         urlReq.setValue("Bearer \(token.access_token)", forHTTPHeaderField: "Authorization")
         urlReq.setValue("application/json", forHTTPHeaderField: "Accept")
         let (data, http) = try await performRequestWithRetry(urlReq)

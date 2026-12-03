@@ -4,36 +4,36 @@ Generated from `docs/apple-api/coverage.json` by `scripts/apple-api-watch.py ren
 
 Latest Apple release on record: **2.8 (Apple Business) - 2026/11/04**.
 
-Done: 18, To do: 46, Skipped: 1
+Done: 41, To do: 23, Skipped: 1
 
 | Endpoint | Apple title | Platforms | Status | Where / note |
 |---|---|---|---|---|
 | `GET /v1/apps` | Get Apps | AB | To do |  |
 | `GET /v1/apps/{id}` | Get App Information | AB | To do |  |
 | `GET /v1/auditEvents` | Get Audit Events | AB | Done | listAuditEvents · audit-events, app Audit Events |
-| `GET /v1/blueprints` | Get Blueprints | AB | To do |  |
-| `POST /v1/blueprints` | Create a Blueprint | AB | To do |  |
-| `DELETE /v1/blueprints/{id}` | Delete a Blueprint | AB | To do |  |
-| `GET /v1/blueprints/{id}` | Get Blueprint Information | AB | To do |  |
-| `PATCH /v1/blueprints/{id}` | Update a Blueprint | AB | To do |  |
-| `DELETE /v1/blueprints/{id}/relationships/apps` | Remove Apps from a Blueprint | AB | To do |  |
-| `GET /v1/blueprints/{id}/relationships/apps` | Get App IDs for a Blueprint | AB | To do |  |
-| `POST /v1/blueprints/{id}/relationships/apps` | Add Apps to a Blueprint | AB | To do |  |
-| `DELETE /v1/blueprints/{id}/relationships/configurations` | Remove Configurations from a Blueprint | AB | To do |  |
-| `GET /v1/blueprints/{id}/relationships/configurations` | Get Configuration IDs for a Blueprint | AB | To do |  |
-| `POST /v1/blueprints/{id}/relationships/configurations` | Add Configurations to a Blueprint | AB | To do |  |
-| `DELETE /v1/blueprints/{id}/relationships/orgDevices` | Remove Devices from a Blueprint | AB | To do |  |
-| `GET /v1/blueprints/{id}/relationships/orgDevices` | Get Device IDs for a Blueprint | AB | To do |  |
-| `POST /v1/blueprints/{id}/relationships/orgDevices` | Add Devices to a Blueprint | AB | To do |  |
-| `DELETE /v1/blueprints/{id}/relationships/packages` | Remove Packages from a Blueprint | AB | To do |  |
-| `GET /v1/blueprints/{id}/relationships/packages` | Get Package IDs for a Blueprint | AB | To do |  |
-| `POST /v1/blueprints/{id}/relationships/packages` | Add Packages to a Blueprint | AB | To do |  |
-| `DELETE /v1/blueprints/{id}/relationships/userGroups` | Remove User Groups from a Blueprint | AB | To do |  |
-| `GET /v1/blueprints/{id}/relationships/userGroups` | Get User Group IDs for a Blueprint | AB | To do |  |
-| `POST /v1/blueprints/{id}/relationships/userGroups` | Add User Groups to a Blueprint | AB | To do |  |
-| `DELETE /v1/blueprints/{id}/relationships/users` | Remove Users from a Blueprint | AB | To do |  |
-| `GET /v1/blueprints/{id}/relationships/users` | Get User IDs for a Blueprint | AB | To do |  |
-| `POST /v1/blueprints/{id}/relationships/users` | Add Users to a Blueprint | AB | To do |  |
+| `GET /v1/blueprints` | Get Blueprints | AB | Done | APIClient.listBlueprints; blueprints list |
+| `POST /v1/blueprints` | Create a Blueprint | AB | Done | APIClient.createBlueprint; blueprints create |
+| `DELETE /v1/blueprints/{id}` | Delete a Blueprint | AB | Done | APIClient.deleteBlueprint; blueprints delete |
+| `GET /v1/blueprints/{id}` | Get Blueprint Information | AB | Done | APIClient.getBlueprint; blueprints get |
+| `PATCH /v1/blueprints/{id}` | Update a Blueprint | AB | Done | APIClient.updateBlueprint; blueprints update |
+| `DELETE /v1/blueprints/{id}/relationships/apps` | Remove Apps from a Blueprint | AB | Done | APIClient.removeBlueprintLinks(relationship: .apps); blueprints unlink <id> apps |
+| `GET /v1/blueprints/{id}/relationships/apps` | Get App IDs for a Blueprint | AB | Done | APIClient.listBlueprintLinks(relationship: .apps); blueprints links <id> apps |
+| `POST /v1/blueprints/{id}/relationships/apps` | Add Apps to a Blueprint | AB | Done | APIClient.addBlueprintLinks(relationship: .apps); blueprints link <id> apps |
+| `DELETE /v1/blueprints/{id}/relationships/configurations` | Remove Configurations from a Blueprint | AB | Done | APIClient.removeBlueprintLinks(relationship: .configurations); blueprints unlink <id> configurations |
+| `GET /v1/blueprints/{id}/relationships/configurations` | Get Configuration IDs for a Blueprint | AB | Done | APIClient.listBlueprintLinks(relationship: .configurations); blueprints links <id> configurations |
+| `POST /v1/blueprints/{id}/relationships/configurations` | Add Configurations to a Blueprint | AB | Done | APIClient.addBlueprintLinks(relationship: .configurations); blueprints link <id> configurations |
+| `DELETE /v1/blueprints/{id}/relationships/orgDevices` | Remove Devices from a Blueprint | AB | Done | APIClient.removeBlueprintLinks(relationship: .orgDevices); blueprints unlink <id> orgDevices |
+| `GET /v1/blueprints/{id}/relationships/orgDevices` | Get Device IDs for a Blueprint | AB | Done | APIClient.listBlueprintLinks(relationship: .orgDevices); blueprints links <id> orgDevices |
+| `POST /v1/blueprints/{id}/relationships/orgDevices` | Add Devices to a Blueprint | AB | Done | APIClient.addBlueprintLinks(relationship: .orgDevices); blueprints link <id> orgDevices |
+| `DELETE /v1/blueprints/{id}/relationships/packages` | Remove Packages from a Blueprint | AB | Done | APIClient.removeBlueprintLinks(relationship: .packages); blueprints unlink <id> packages |
+| `GET /v1/blueprints/{id}/relationships/packages` | Get Package IDs for a Blueprint | AB | Done | APIClient.listBlueprintLinks(relationship: .packages); blueprints links <id> packages |
+| `POST /v1/blueprints/{id}/relationships/packages` | Add Packages to a Blueprint | AB | Done | APIClient.addBlueprintLinks(relationship: .packages); blueprints link <id> packages |
+| `DELETE /v1/blueprints/{id}/relationships/userGroups` | Remove User Groups from a Blueprint | AB | Done | APIClient.removeBlueprintLinks(relationship: .userGroups); blueprints unlink <id> userGroups |
+| `GET /v1/blueprints/{id}/relationships/userGroups` | Get User Group IDs for a Blueprint | AB | Done | APIClient.listBlueprintLinks(relationship: .userGroups); blueprints links <id> userGroups |
+| `POST /v1/blueprints/{id}/relationships/userGroups` | Add User Groups to a Blueprint | AB | Done | APIClient.addBlueprintLinks(relationship: .userGroups); blueprints link <id> userGroups |
+| `DELETE /v1/blueprints/{id}/relationships/users` | Remove Users from a Blueprint | AB | Done | APIClient.removeBlueprintLinks(relationship: .users); blueprints unlink <id> users |
+| `GET /v1/blueprints/{id}/relationships/users` | Get User IDs for a Blueprint | AB | Done | APIClient.listBlueprintLinks(relationship: .users); blueprints links <id> users |
+| `POST /v1/blueprints/{id}/relationships/users` | Add Users to a Blueprint | AB | Done | APIClient.addBlueprintLinks(relationship: .users); blueprints link <id> users |
 | `GET /v1/configurations` | Get Configurations | AB | To do |  |
 | `POST /v1/configurations` | Create a Configuration | AB | To do |  |
 | `DELETE /v1/configurations/{id}` | Delete a Configuration | AB | To do |  |

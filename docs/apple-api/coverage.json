@@ -42,165 +42,188 @@
       "where": "listAuditEvents \u00b7 audit-events, app Audit Events"
     },
     "GET /v1/blueprints": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Blueprints",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprints; blueprints list"
     },
     "POST /v1/blueprints": {
-      "status": "todo",
+      "status": "done",
       "title": "Create a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.createBlueprint; blueprints create"
     },
     "DELETE /v1/blueprints/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Delete a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.deleteBlueprint; blueprints delete"
     },
     "GET /v1/blueprints/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Blueprint Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.getBlueprint; blueprints get"
     },
     "PATCH /v1/blueprints/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Update a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.updateBlueprint; blueprints update"
     },
     "DELETE /v1/blueprints/{id}/relationships/apps": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove Apps from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .apps); blueprints unlink <id> apps"
     },
     "GET /v1/blueprints/{id}/relationships/apps": {
-      "status": "todo",
+      "status": "done",
       "title": "Get App IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .apps); blueprints links <id> apps"
     },
     "POST /v1/blueprints/{id}/relationships/apps": {
-      "status": "todo",
+      "status": "done",
       "title": "Add Apps to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .apps); blueprints link <id> apps"
     },
     "DELETE /v1/blueprints/{id}/relationships/configurations": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove Configurations from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .configurations); blueprints unlink <id> configurations"
     },
     "GET /v1/blueprints/{id}/relationships/configurations": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Configuration IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .configurations); blueprints links <id> configurations"
     },
     "POST /v1/blueprints/{id}/relationships/configurations": {
-      "status": "todo",
+      "status": "done",
       "title": "Add Configurations to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .configurations); blueprints link <id> configurations"
     },
     "DELETE /v1/blueprints/{id}/relationships/orgDevices": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove Devices from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .orgDevices); blueprints unlink <id> orgDevices"
     },
     "GET /v1/blueprints/{id}/relationships/orgDevices": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Device IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .orgDevices); blueprints links <id> orgDevices"
     },
     "POST /v1/blueprints/{id}/relationships/orgDevices": {
-      "status": "todo",
+      "status": "done",
       "title": "Add Devices to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .orgDevices); blueprints link <id> orgDevices"
     },
     "DELETE /v1/blueprints/{id}/relationships/packages": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove Packages from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .packages); blueprints unlink <id> packages"
     },
     "GET /v1/blueprints/{id}/relationships/packages": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Package IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .packages); blueprints links <id> packages"
     },
     "POST /v1/blueprints/{id}/relationships/packages": {
-      "status": "todo",
+      "status": "done",
       "title": "Add Packages to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .packages); blueprints link <id> packages"
     },
     "DELETE /v1/blueprints/{id}/relationships/userGroups": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove User Groups from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .userGroups); blueprints unlink <id> userGroups"
     },
     "GET /v1/blueprints/{id}/relationships/userGroups": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User Group IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .userGroups); blueprints links <id> userGroups"
     },
     "POST /v1/blueprints/{id}/relationships/userGroups": {
-      "status": "todo",
+      "status": "done",
       "title": "Add User Groups to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .userGroups); blueprints link <id> userGroups"
     },
     "DELETE /v1/blueprints/{id}/relationships/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Remove Users from a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.removeBlueprintLinks(relationship: .users); blueprints unlink <id> users"
     },
     "GET /v1/blueprints/{id}/relationships/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Get User IDs for a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.listBlueprintLinks(relationship: .users); blueprints links <id> users"
     },
     "POST /v1/blueprints/{id}/relationships/users": {
-      "status": "todo",
+      "status": "done",
       "title": "Add Users to a Blueprint",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "APIClient.addBlueprintLinks(relationship: .users); blueprints link <id> users"
     },
     "GET /v1/configurations": {
       "status": "todo",

@@ -22,6 +22,7 @@ Get devices info, assign/unassign MDM servers, and resolve device-to-server assi
 * **NEW**: Activation Lock state via `activation-lock` — whether each device is locked, and whether it is an MDM lock (bypass code escrowed) or a user lock (needs the owner)
 * **NEW (API 1.6 School / 2.3 Business)**: Headless device management service migration — `assign --migration-deadline` schedules a no-erase MDM migration with a deadline, `update-migration-deadline` moves it, `cancel-migration` stops it, and `migration-status` reads each device's `isMdmMigrationCapable` / `mdmMigrationStatus` / `mdmMigrationDeadlineDateTime`
 * **NEW (API 2.4, Apple Business Manager only)**: `release-devices` removes devices from the organization
+* **NEW (Apple Business Manager only)**: Blueprints via `blueprints` — list, create, update and delete blueprints, and link or unlink their apps, configurations, packages, devices, users and user groups
 * **NEW (API 2.8, Apple Business Manager only)**: Webhooks via `webhooks` — create, list, update and delete the webhooks Apple calls when a device's attributes, migration details, assigned server or AppleCare coverage change, send test pings, and list or resend deliveries
 * **NEW (API 2.8, Apple Business Manager only)**: Webhooks via `webhooks` and the app's Webhooks view — create, edit, enable or disable, ping and delete webhooks, browse each one's deliveries and redeliver failed ones
 * **NEW (API 2.0, Apple Business Manager only)**: Organization audit events via `audit-events` — query device/server moves and other org changes by time range and type (e.g. migration verification via `DEVICE_ASSIGNED_TO_SERVER`), in the CLI and the app's Audit Events view
@@ -320,6 +321,54 @@ List the organization's webhooks, or show one by ID.
 
 ```bash
 ./asbmutil webhooks delete WEBHOOK_ID --yes
+```
+
+### Blueprints (Apple Business Manager only)
+
+`blueprints` manages blueprints: named sets of apps, configurations and packages that Apple Business Manager applies to the devices, users and user groups a blueprint links. Every subcommand prints JSON on stdout. Blueprints are part of the Apple Business API, so the command refuses to run against a School Manager credential. Relationship names are `apps`, `configurations`, `packages`, `orgDevices` (device serial numbers), `users` and `userGroups`.
+
+List the organization's blueprints. `--include` adds the linked IDs for the relationships named, and `--relationship-limit` caps how many come back for each.
+
+```bash
+./asbmutil blueprints list --include apps,orgDevices
+```
+
+```bash
+./asbmutil blueprints get BLUEPRINT_ID --include users,userGroups
+```
+
+Create a blueprint with a name, an optional description and, optionally, its first links.
+
+```bash
+./asbmutil blueprints create --name "Front desk iPads" --description "Kiosk apps and settings" --apps APP_ID1,APP_ID2 --devices SERIAL1,SERIAL2
+```
+
+`update` renames a blueprint or changes its description. A relationship option (`--apps`, `--configurations`, `--packages`, `--devices`, `--users`, `--user-groups`) replaces that relationship's links with exactly the IDs given.
+
+```bash
+./asbmutil blueprints update BLUEPRINT_ID --name "Front desk iPads (2027)"
+```
+
+`links` lists every ID a blueprint links for one relationship, following pagination.
+
+```bash
+./asbmutil blueprints links BLUEPRINT_ID orgDevices
+```
+
+`link` adds to a relationship without replacing it, and `unlink` removes from it and needs `--yes`. IDs come as arguments, `--ids` with a comma-separated list, or `--file` with one ID per line or in the first CSV column, where `-` reads stdin. Lists longer than 1,000 are sent in chunks.
+
+```bash
+./asbmutil blueprints link BLUEPRINT_ID orgDevices --file serials.csv
+```
+
+```bash
+./asbmutil blueprints unlink BLUEPRINT_ID users USER_ID1 USER_ID2 --yes
+```
+
+`delete` removes a blueprint permanently and needs `--yes`.
+
+```bash
+./asbmutil blueprints delete BLUEPRINT_ID --yes
 ```
 
 ## Profile System
