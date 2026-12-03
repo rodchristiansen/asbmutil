@@ -271,6 +271,9 @@ public enum AuditEventCatalog {
             "IDP_CREATED", "IDP_UPDATED", "IDP_DELETED",
             "IDP_ACCOUNT_SYNC_ENABLED", "IDP_ACCOUNT_SYNC_DISABLED",
         ]),
+        ("WEBHOOK_ACTIVITY", [
+            "WEBHOOK_CREATED", "WEBHOOK_UPDATED", "WEBHOOK_DELETED",
+        ]),
     ]
 
     private static let categoryByType: [String: String] = Dictionary(
