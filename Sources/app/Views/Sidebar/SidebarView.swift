@@ -21,6 +21,8 @@ struct SidebarView: View {
                     .tag(NavigationSection.mdmServers)
                 Label("Audit Events", systemImage: NavigationSection.auditEvents.icon)
                     .tag(NavigationSection.auditEvents)
+                Label("Webhooks", systemImage: NavigationSection.webhooks.icon)
+                    .tag(NavigationSection.webhooks)
             }
 
             Section("Actions") {

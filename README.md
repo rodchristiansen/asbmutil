@@ -23,6 +23,7 @@ Get devices info, assign/unassign MDM servers, and resolve device-to-server assi
 * **NEW (API 1.6 School / 2.3 Business)**: Headless device management service migration — `assign --migration-deadline` schedules a no-erase MDM migration with a deadline, `update-migration-deadline` moves it, `cancel-migration` stops it, and `migration-status` reads each device's `isMdmMigrationCapable` / `mdmMigrationStatus` / `mdmMigrationDeadlineDateTime`
 * **NEW (API 2.4, Apple Business Manager only)**: `release-devices` removes devices from the organization
 * **NEW (API 2.8, Apple Business Manager only)**: Webhooks via `webhooks` — create, list, update and delete the webhooks Apple calls when a device's attributes, migration details, assigned server or AppleCare coverage change, send test pings, and list or resend deliveries
+* **NEW (API 2.8, Apple Business Manager only)**: Webhooks via `webhooks` and the app's Webhooks view — create, edit, enable or disable, ping and delete webhooks, browse each one's deliveries and redeliver failed ones
 * **NEW (API 2.0, Apple Business Manager only)**: Organization audit events via `audit-events` — query device/server moves and other org changes by time range and type (e.g. migration verification via `DEVICE_ASSIGNED_TO_SERVER`), in the CLI and the app's Audit Events view
 * **NEW (API 1.5)**: MAC addresses support multiple values (array format) for devices with multiple network interfaces
 * **NEW (API 1.4)**: Wi-Fi, Bluetooth, and built-in Ethernet MAC addresses for macOS
