@@ -1167,9 +1167,6 @@ public actor APIClient {
         limit: Int?,
         cursor: String?
     ) -> String {
-        let valueAllowed = CharacterSet.urlQueryAllowed.subtracting(.init(charactersIn: "+&=?#[]/"))
-        func enc(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: valueAllowed) ?? s }
-        func encKey(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? s }
         var pairs: [(String, String)] = [
             ("filter[startTimestamp]", start),
             ("filter[endTimestamp]", end),
@@ -1179,8 +1176,7 @@ public actor APIClient {
         if let actorId { pairs.append(("filter[actorId]", actorId)) }
         if let limit { pairs.append(("limit", String(limit))) }
         if let cursor { pairs.append(("cursor", cursor)) }
-        let query = pairs.map { "\(encKey($0.0))=\(enc($0.1))" }.joined(separator: "&")
-        return Endpoints.auditEvents.path + "?" + query
+        return Self.path(Endpoints.auditEvents.path, query: pairs)
     }
 
     /// Extract the `cursor` query parameter from a paging `links.next` URL, for the deployments
@@ -1188,6 +1184,225 @@ public actor APIClient {
     private static func cursor(fromNextLink link: String?) -> String? {
         guard let link, let comps = URLComponents(string: link) else { return nil }
         return comps.queryItems?.first(where: { $0.name == "cursor" })?.value
+    }
+
+    // MARK: - Webhooks (API 2.8 Business)
+
+    /// Webhooks are an Apple Business API feature (2.8+); the School Manager API has no
+    /// `/v1/webhooks`, so fail early with a clear message instead of the server's 404.
+    private func requireBusiness(_ feature: String, _ path: String) throws {
+        guard creds.scope != "school.api" else {
+            throw RuntimeError("\(feature) is an Apple Business API feature (2.8+) and is not available on Apple School Manager tenants. The credential in use (profile '\(profileName)') is a School Manager account, so \(path) returns 404.")
+        }
+    }
+
+    /// List the organization's webhooks, following cursor pagination.
+    public func listWebhooks(perPage: Int? = nil, totalLimit: Int? = nil) async throws -> [Webhook] {
+        try requireBusiness("Webhooks", "GET /v1/webhooks")
+        var out: [Webhook] = []
+        var cursor: String? = nil
+        var page = 0
+        let maxPages = 1000
+        repeat {
+            if page >= maxPages {
+                throw RuntimeError("listWebhooks: pagination exceeded \(maxPages) pages; results would be truncated at \(out.count) webhooks.")
+            }
+            var pairs: [(String, String)] = []
+            if let perPage { pairs.append(("limit", String(perPage))) }
+            if let cursor { pairs.append(("cursor", cursor)) }
+            let response: WebhooksResponse = try await send(
+                Request(method: .GET, path: Self.path(Endpoints.webhooks.path, query: pairs), scope: creds.scope, body: nil)
+            )
+            out += response.data.map(Webhook.init(from:))
+            if let totalLimit, out.count >= totalLimit { return Array(out.prefix(totalLimit)) }
+            cursor = response.meta?.paging.nextCursor ?? Self.cursor(fromNextLink: response.links?.next)
+            page += 1
+        } while cursor != nil
+        return out
+    }
+
+    /// Fetch one webhook by ID.
+    public func getWebhook(id: String) async throws -> Webhook {
+        try requireBusiness("Webhooks", "GET /v1/webhooks/{id}")
+        let response: WebhookResponse = try await send(
+            Request(method: .GET, path: Endpoints.webhook(id).path, scope: creds.scope, body: nil)
+        )
+        return Webhook(from: response.data)
+    }
+
+    /// Create a webhook. Apple requires every attribute; the secret is never returned.
+    public func createWebhook(
+        name: String,
+        url: String,
+        secret: String,
+        eventTypes: [String],
+        enabled: Bool = true
+    ) async throws -> Webhook {
+        try requireBusiness("Webhooks", "POST /v1/webhooks")
+        let body: [String: Any] = [
+            "data": [
+                "type": "webhooks",
+                "attributes": [
+                    "name": name,
+                    "url": url,
+                    "secret": secret,
+                    "eventTypes": eventTypes,
+                    "enabled": enabled,
+                ] as [String: Any],
+            ] as [String: Any],
+        ]
+        let response: WebhookResponse = try await send(
+            Request(method: .POST, path: Endpoints.webhooks.path, scope: creds.scope,
+                    body: try JSONSerialization.data(withJSONObject: body))
+        )
+        return Webhook(from: response.data)
+    }
+
+    /// Update a webhook. Only the attributes passed are sent; Apple keeps the rest.
+    public func updateWebhook(
+        id: String,
+        name: String? = nil,
+        url: String? = nil,
+        secret: String? = nil,
+        eventTypes: [String]? = nil,
+        enabled: Bool? = nil
+    ) async throws -> Webhook {
+        try requireBusiness("Webhooks", "PATCH /v1/webhooks/{id}")
+        var attributes: [String: Any] = [:]
+        if let name { attributes["name"] = name }
+        if let url { attributes["url"] = url }
+        if let secret { attributes["secret"] = secret }
+        if let eventTypes { attributes["eventTypes"] = eventTypes }
+        if let enabled { attributes["enabled"] = enabled }
+        guard !attributes.isEmpty else {
+            throw RuntimeError("updateWebhook: nothing to change; pass at least one attribute.")
+        }
+        let body: [String: Any] = [
+            "data": ["type": "webhooks", "id": id, "attributes": attributes] as [String: Any],
+        ]
+        let response: WebhookResponse = try await send(
+            Request(method: .PATCH, path: Endpoints.webhook(id).path, scope: creds.scope,
+                    body: try JSONSerialization.data(withJSONObject: body))
+        )
+        return Webhook(from: response.data)
+    }
+
+    /// Delete a webhook. Apple answers 204 No Content.
+    public func deleteWebhook(id: String) async throws {
+        try requireBusiness("Webhooks", "DELETE /v1/webhooks/{id}")
+        try await sendExpectingNoContent(method: .DELETE, path: Endpoints.webhook(id).path)
+    }
+
+    /// List the deliveries made for one webhook, newest filters first, following pagination.
+    ///
+    /// `state` is one of `WebhookDeliveryStates.known`. The time bounds are ISO 8601 UTC.
+    /// `includeEvent` asks Apple to include each delivery's event (type and payload).
+    public func listWebhookDeliveries(
+        webhookId: String,
+        state: String? = nil,
+        createdAtOrAfter: String? = nil,
+        createdBefore: String? = nil,
+        includeEvent: Bool = false,
+        perPage: Int? = nil,
+        totalLimit: Int? = nil
+    ) async throws -> [WebhookDeliveryRecord] {
+        try requireBusiness("Webhooks", "GET /v1/webhooks/{id}/deliveries")
+        var out: [WebhookDeliveryRecord] = []
+        var cursor: String? = nil
+        var page = 0
+        let maxPages = 1000
+        repeat {
+            if page >= maxPages {
+                throw RuntimeError("listWebhookDeliveries: pagination exceeded \(maxPages) pages; results would be truncated at \(out.count) deliveries.")
+            }
+            var pairs: [(String, String)] = []
+            if let state { pairs.append(("filter[deliveryState]", state)) }
+            if let createdAtOrAfter { pairs.append(("filter[createdDateTimeAtOrAfter]", createdAtOrAfter)) }
+            // Apple's parameter name, spelled as documented.
+            if let createdBefore { pairs.append(("filter[createdDateTimeAtBefore]", createdBefore)) }
+            if includeEvent { pairs.append(("include", "event")) }
+            if let perPage { pairs.append(("limit", String(perPage))) }
+            if let cursor { pairs.append(("cursor", cursor)) }
+            let response: WebhookDeliveriesResponse = try await send(
+                Request(method: .GET, path: Self.path(Endpoints.webhookDeliveries(webhookId).path, query: pairs),
+                        scope: creds.scope, body: nil)
+            )
+            let events = Dictionary(
+                (response.included ?? []).map { ($0.id, $0.record) },
+                uniquingKeysWith: { first, _ in first }
+            )
+            out += response.data.map { WebhookDeliveryRecord(from: $0, events: events) }
+            if let totalLimit, out.count >= totalLimit { return Array(out.prefix(totalLimit)) }
+            cursor = response.meta?.paging.nextCursor ?? Self.cursor(fromNextLink: response.links?.next)
+            page += 1
+        } while cursor != nil
+        return out
+    }
+
+    /// Resend an existing delivery. Apple creates a new delivery based on it.
+    public func redeliverWebhookDelivery(deliveryId: String) async throws -> WebhookDeliveryRecord {
+        try requireBusiness("Webhooks", "POST /v1/webhookDeliveries")
+        let body: [String: Any] = [
+            "data": [
+                "type": "webhookDeliveries",
+                "relationships": [
+                    "template": ["data": ["type": "webhookDeliveries", "id": deliveryId]],
+                ],
+            ] as [String: Any],
+        ]
+        let response: WebhookDeliveryResponse = try await send(
+            Request(method: .POST, path: Endpoints.webhookRedeliveries.path, scope: creds.scope,
+                    body: try JSONSerialization.data(withJSONObject: body))
+        )
+        let events = Dictionary(
+            (response.included ?? []).map { ($0.id, $0.record) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        return WebhookDeliveryRecord(from: response.data, events: events)
+    }
+
+    /// Send a ping event to a webhook to test that it receives notifications. Returns the ping ID.
+    public func pingWebhook(id: String) async throws -> String {
+        try requireBusiness("Webhooks", "POST /v1/webhookPings")
+        let body: [String: Any] = [
+            "data": [
+                "type": "webhookPings",
+                "relationships": [
+                    "webhook": ["data": ["type": "webhooks", "id": id]],
+                ],
+            ] as [String: Any],
+        ]
+        let response: WebhookPingResponse = try await send(
+            Request(method: .POST, path: Endpoints.webhookPings.path, scope: creds.scope,
+                    body: try JSONSerialization.data(withJSONObject: body))
+        )
+        return response.data.id
+    }
+
+    /// Append a fully percent-encoded query to a path. See `auditEventsPath` for why both the
+    /// bracketed keys and the values are encoded before `send()` re-parses the string.
+    private static func path(_ base: String, query pairs: [(String, String)]) -> String {
+        guard !pairs.isEmpty else { return base }
+        let valueAllowed = CharacterSet.urlQueryAllowed.subtracting(.init(charactersIn: "+&=?#[]/"))
+        func enc(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: valueAllowed) ?? s }
+        func encKey(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? s }
+        return base + "?" + pairs.map { "\(encKey($0.0))=\(enc($0.1))" }.joined(separator: "&")
+    }
+
+    /// Send a request whose success answer has no body (204 No Content).
+    private func sendExpectingNoContent(method: HTTPMethod, path: String) async throws {
+        try await ensureValidToken()
+        let url = URL(string: path, relativeTo: Endpoints.base(for: creds.scope))!
+        var urlReq = URLRequest(url: url)
+        urlReq.httpMethod = method.rawValue
+        urlReq.setValue("Bearer \(token.access_token)", forHTTPHeaderField: "Authorization")
+        urlReq.setValue("application/json", forHTTPHeaderField: "Accept")
+        let (data, http) = try await performRequestWithRetry(urlReq)
+        if (200..<300).contains(http.statusCode) { return }
+        FileHandle.standardError.write(Data("HTTP \(http.statusCode)\n".utf8))
+        FileHandle.standardError.write(data)
+        FileHandle.standardError.write(Data("\n".utf8))
+        throw RuntimeError("HTTP error \(http.statusCode)", statusCode: http.statusCode)
     }
 
     /// Refresh the access token if the cached one has expired.
