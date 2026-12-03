@@ -74,7 +74,9 @@ def live_snapshot():
         index = fetch(product)
         for section in index["topicSections"]:
             for ident in section["identifiers"]:
-                slug = product + "/" + ident.split("/")[-1].lower()
+                # Apple lists shared articles (OAuth, webhook events) under their own doc root,
+                # so the page path comes from the identifier, not the product.
+                slug = ident.split("/documentation/", 1)[1].lower()
                 if section["title"] == "Type Aliases":
                     pages.append(("enum", platform, slug))
                 elif section["title"] not in NON_ENDPOINT_SECTIONS:
