@@ -25,6 +25,8 @@ struct SidebarView: View {
                     .tag(NavigationSection.auditEvents)
                 Label("Webhooks", systemImage: NavigationSection.webhooks.icon)
                     .tag(NavigationSection.webhooks)
+                Label("Enrolled Devices", systemImage: NavigationSection.enrolledDevices.icon)
+                    .tag(NavigationSection.enrolledDevices)
             }
 
             Section("Actions") {

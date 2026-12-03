@@ -501,7 +501,7 @@ Organizational units work the same way.
 
 ### Devices enrolled in Apple Device Management (Apple Business Manager only)
 
-`mdm-devices` reads the devices enrolled in Apple's own device management service. `list` returns each device's ID, name, serial number, product family and enrolled user.
+`mdm-devices` reads the devices enrolled in Apple's own device management service. `list` returns each device's ID, name, serial number, product family and enrolled user. The app's Enrolled Devices view shows the same list, with each device's management details in the inspector.
 
 ```bash
 ./asbmutil mdm-devices list

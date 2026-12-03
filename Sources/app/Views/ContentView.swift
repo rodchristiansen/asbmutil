@@ -8,6 +8,7 @@ enum NavigationSection: String, Hashable, CaseIterable {
     case people = "People"
     case auditEvents = "Audit Events"
     case webhooks = "Webhooks"
+    case enrolledDevices = "Enrolled Devices"
     case assignments = "Assignments"
     case deviceLookup = "Device Lookup"
     case batchStatus = "Batch Status"
@@ -20,6 +21,7 @@ enum NavigationSection: String, Hashable, CaseIterable {
         case .people: return "person.2"
         case .auditEvents: return "list.bullet.clipboard"
         case .webhooks: return "antenna.radiowaves.left.and.right"
+        case .enrolledDevices: return "checkmark.shield"
         case .assignments: return "arrow.left.arrow.right"
         case .deviceLookup: return "magnifyingglass"
         case .batchStatus: return "clock.arrow.circlepath"
@@ -51,6 +53,11 @@ struct ContentView: View {
                 AuditEventsView()
             case .webhooks:
                 WebhooksView()
+            case .enrolledDevices:
+                EnrolledDevicesView { serial in
+                    appViewModel.pendingDeviceSearch = serial
+                    selectedSection = .devices
+                }
             case .assignments:
                 AssignmentView()
             case .deviceLookup:
