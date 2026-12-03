@@ -29,6 +29,9 @@ final class AppViewModel {
     var deviceLoadError: String?
     var devicesLastLoaded: Date?
 
+    /// Search text another view asks the Devices view to apply when it next appears.
+    var pendingDeviceSearch: String?
+
     // Shared device filter state — survives navigation between sections
     let deviceFilters = DeviceFilters()
 

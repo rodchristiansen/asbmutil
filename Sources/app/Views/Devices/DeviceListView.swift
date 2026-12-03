@@ -42,11 +42,19 @@ struct DeviceListView: View {
             .onChange(of: selectedDeviceIDs) { _, newValue in
                 showingInspector = !newValue.isEmpty
             }
+            .onAppear(perform: applyPendingSearch)
+            .onChange(of: appViewModel.pendingDeviceSearch) { applyPendingSearch() }
             .task {
                 if appViewModel.devices.isEmpty && !appViewModel.isLoadingDevices {
                     await appViewModel.loadDevices()
                 }
             }
+    }
+
+    private func applyPendingSearch() {
+        guard let pending = appViewModel.pendingDeviceSearch else { return }
+        searchText = pending
+        appViewModel.pendingDeviceSearch = nil
     }
 
     // MARK: - Content
