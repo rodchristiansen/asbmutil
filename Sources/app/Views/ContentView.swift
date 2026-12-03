@@ -5,6 +5,7 @@ enum NavigationSection: String, Hashable, CaseIterable {
     case dashboard = "Dashboard"
     case devices = "Devices"
     case mdmServers = "Servers"
+    case people = "People"
     case auditEvents = "Audit Events"
     case webhooks = "Webhooks"
     case assignments = "Assignments"
@@ -16,6 +17,7 @@ enum NavigationSection: String, Hashable, CaseIterable {
         case .dashboard: return "chart.bar.xaxis"
         case .devices: return "desktopcomputer"
         case .mdmServers: return "server.rack"
+        case .people: return "person.2"
         case .auditEvents: return "list.bullet.clipboard"
         case .webhooks: return "antenna.radiowaves.left.and.right"
         case .assignments: return "arrow.left.arrow.right"
@@ -43,6 +45,8 @@ struct ContentView: View {
                 DeviceListView()
             case .mdmServers:
                 MDMServerListView()
+            case .people:
+                PeopleView()
             case .auditEvents:
                 AuditEventsView()
             case .webhooks:

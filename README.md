@@ -429,6 +429,48 @@ List the organization's packages and show one by ID, with its download URL, hash
 ./asbmutil packages get PACKAGE_ID
 ```
 
+### Users, user groups and organizational units (Apple Business Manager only)
+
+`users`, `user-groups` and `org-units` read the people in the organization: Managed Apple Accounts with their status, job details and roles, the user groups they belong to, and the organizational units that hold them. Every subcommand prints JSON on stdout, and each list takes `--per-page` and `--total-limit`. These are Apple Business API endpoints, so the commands refuse to run against a School Manager credential. The app shows the same data in its People view.
+
+List the organization's users, optionally only those with one status (`NEW`, `RELEASED`, `ACTIVE`, `DEACTIVATED`, `LOCKED` or `LOCKED_FOR_SHARED_IPAD`).
+
+```bash
+./asbmutil users list --status ACTIVE
+```
+
+Show one user by ID.
+
+```bash
+./asbmutil users get USER_ID
+```
+
+List user groups, or show one by ID.
+
+```bash
+./asbmutil user-groups list
+```
+
+```bash
+./asbmutil user-groups get GROUP_ID
+```
+
+`members` prints the user IDs in a group. `--details` fetches each member's user record instead, one request at a time.
+
+```bash
+./asbmutil user-groups members GROUP_ID --details
+```
+
+Organizational units work the same way.
+
+```bash
+./asbmutil org-units list
+```
+
+```bash
+./asbmutil org-units members OU_ID
+```
+
 ## Profile System
 
 The profile system allows you to manage credentials for multiple ABM instances:

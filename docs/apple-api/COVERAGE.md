@@ -4,7 +4,7 @@ Generated from `docs/apple-api/coverage.json` by `scripts/apple-api-watch.py ren
 
 Latest Apple release on record: **2.8 (Apple Business) - 2026/11/04**.
 
-Done: 50, To do: 14, Skipped: 1
+Done: 58, To do: 6, Skipped: 1
 
 | Endpoint | Apple title | Platforms | Status | Where / note |
 |---|---|---|---|---|
@@ -55,16 +55,16 @@ Done: 50, To do: 14, Skipped: 1
 | `GET /v1/orgDevices/{id}/appleCareCoverage` | Get AppleCare Coverage Information for a Device | AB + ASM | Done | getAppleCareCoverage · get-device-info --applecare |
 | `GET /v1/orgDevices/{id}/assignedServer` | Get the Assigned Device Management Service Information for a Device | AB + ASM | Skipped | Same data as the relationships/assignedServer linkage we use |
 | `GET /v1/orgDevices/{id}/relationships/assignedServer` | Get the Assigned Device Management Service ID for a Device | AB + ASM | Done | getAssignedMdm · get-assigned-mdm |
-| `GET /v1/organizationalUnits` | Get Organizational Units | AB | To do |  |
-| `GET /v1/organizationalUnits/{id}` | Get Organizational Unit Information | AB | To do |  |
-| `GET /v1/organizationalUnits/{id}/relationships/users` | Get All User IDs for an Organizational Unit | AB | To do |  |
+| `GET /v1/organizationalUnits` | Get Organizational Units | AB | Done | listOrganizationalUnits · org-units list, app People |
+| `GET /v1/organizationalUnits/{id}` | Get Organizational Unit Information | AB | Done | getOrganizationalUnit · org-units get, app People |
+| `GET /v1/organizationalUnits/{id}/relationships/users` | Get All User IDs for an Organizational Unit | AB | Done | listOrganizationalUnitMemberIds · org-units members, app People |
 | `GET /v1/packages` | Get Packages | AB | Done | listPackages · packages list |
 | `GET /v1/packages/{id}` | Get Package Information | AB | Done | getPackage · packages get |
-| `GET /v1/userGroups` | Get User Groups | AB | To do |  |
-| `GET /v1/userGroups/{id}` | Get User Group Information | AB | To do |  |
-| `GET /v1/userGroups/{id}/relationships/users` | Get User IDs for a User Group | AB | To do |  |
-| `GET /v1/users` | Get Users | AB | To do |  |
-| `GET /v1/users/{id}` | Get User Information | AB | To do |  |
+| `GET /v1/userGroups` | Get User Groups | AB | Done | listUserGroups · user-groups list, app People |
+| `GET /v1/userGroups/{id}` | Get User Group Information | AB | Done | getUserGroup · user-groups get, app People |
+| `GET /v1/userGroups/{id}/relationships/users` | Get User IDs for a User Group | AB | Done | listUserGroupMemberIds · user-groups members, app People |
+| `GET /v1/users` | Get Users | AB | Done | listUsers · users list, app People |
+| `GET /v1/users/{id}` | Get User Information | AB | Done | getUser · users get, app People |
 | `POST /v1/webhookDeliveries` | Create a WebhookDelivery | AB | Done | redeliverWebhookDelivery · webhooks redeliver |
 | `POST /v1/webhookPings` | Create a WebhookPing | AB | Done | pingWebhook · webhooks ping |
 | `GET /v1/webhooks` | Get Webhooks | AB | Done | listWebhooks · webhooks list |
