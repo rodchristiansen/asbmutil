@@ -11,7 +11,7 @@ import Crypto
 public actor APIClient {
     private var token: Token
     let creds: Credentials
-    private let profileName: String
+    let profileName: String
     private let session: URLSession
     /// False keeps the access token in memory only, never touching the stored
     /// credential backend (the Keychain on macOS).

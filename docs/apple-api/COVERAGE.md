@@ -4,12 +4,12 @@ Generated from `docs/apple-api/coverage.json` by `scripts/apple-api-watch.py ren
 
 Latest Apple release on record: **2.8 (Apple Business) - 2026/11/04**.
 
-Done: 41, To do: 23, Skipped: 1
+Done: 50, To do: 14, Skipped: 1
 
 | Endpoint | Apple title | Platforms | Status | Where / note |
 |---|---|---|---|---|
-| `GET /v1/apps` | Get Apps | AB | To do |  |
-| `GET /v1/apps/{id}` | Get App Information | AB | To do |  |
+| `GET /v1/apps` | Get Apps | AB | Done | listApps · apps list |
+| `GET /v1/apps/{id}` | Get App Information | AB | Done | getApp · apps get |
 | `GET /v1/auditEvents` | Get Audit Events | AB | Done | listAuditEvents · audit-events, app Audit Events |
 | `GET /v1/blueprints` | Get Blueprints | AB | Done | APIClient.listBlueprints; blueprints list |
 | `POST /v1/blueprints` | Create a Blueprint | AB | Done | APIClient.createBlueprint; blueprints create |
@@ -34,11 +34,11 @@ Done: 41, To do: 23, Skipped: 1
 | `DELETE /v1/blueprints/{id}/relationships/users` | Remove Users from a Blueprint | AB | Done | APIClient.removeBlueprintLinks(relationship: .users); blueprints unlink <id> users |
 | `GET /v1/blueprints/{id}/relationships/users` | Get User IDs for a Blueprint | AB | Done | APIClient.listBlueprintLinks(relationship: .users); blueprints links <id> users |
 | `POST /v1/blueprints/{id}/relationships/users` | Add Users to a Blueprint | AB | Done | APIClient.addBlueprintLinks(relationship: .users); blueprints link <id> users |
-| `GET /v1/configurations` | Get Configurations | AB | To do |  |
-| `POST /v1/configurations` | Create a Configuration | AB | To do |  |
-| `DELETE /v1/configurations/{id}` | Delete a Configuration | AB | To do |  |
-| `GET /v1/configurations/{id}` | Get Configuration Information | AB | To do |  |
-| `PATCH /v1/configurations/{id}` | Update a Configuration | AB | To do |  |
+| `GET /v1/configurations` | Get Configurations | AB | Done | listConfigurations · configurations list |
+| `POST /v1/configurations` | Create a Configuration | AB | Done | createConfiguration · configurations create |
+| `DELETE /v1/configurations/{id}` | Delete a Configuration | AB | Done | deleteConfiguration · configurations delete |
+| `GET /v1/configurations/{id}` | Get Configuration Information | AB | Done | getConfiguration · configurations get |
+| `PATCH /v1/configurations/{id}` | Update a Configuration | AB | Done | updateConfiguration · configurations update |
 | `GET /v1/mdmDevices` | Get Devices Enrolled in Apple Device Management Service | AB | To do |  |
 | `GET /v1/mdmDevices/{id}/details` | Get Details for a Device Enrolled in Apple Device Management Service | AB | To do |  |
 | `GET /v1/mdmServers` | Get Device Management Services | AB + ASM | Done | listMdmServers · list-mdm-servers, app Servers |
@@ -58,8 +58,8 @@ Done: 41, To do: 23, Skipped: 1
 | `GET /v1/organizationalUnits` | Get Organizational Units | AB | To do |  |
 | `GET /v1/organizationalUnits/{id}` | Get Organizational Unit Information | AB | To do |  |
 | `GET /v1/organizationalUnits/{id}/relationships/users` | Get All User IDs for an Organizational Unit | AB | To do |  |
-| `GET /v1/packages` | Get Packages | AB | To do |  |
-| `GET /v1/packages/{id}` | Get Package Information | AB | To do |  |
+| `GET /v1/packages` | Get Packages | AB | Done | listPackages · packages list |
+| `GET /v1/packages/{id}` | Get Package Information | AB | Done | getPackage · packages get |
 | `GET /v1/userGroups` | Get User Groups | AB | To do |  |
 | `GET /v1/userGroups/{id}` | Get User Group Information | AB | To do |  |
 | `GET /v1/userGroups/{id}/relationships/users` | Get User IDs for a User Group | AB | To do |  |
