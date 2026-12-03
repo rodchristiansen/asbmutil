@@ -49,8 +49,13 @@ PKG_SCRIPTS_DIR = scripts
 CLI_INSTALL_PATH = /usr/local/bin/$(CLI_NAME)
 APP_INSTALL_PATH = /Applications/$(APP_BUNDLE)
 
-# Signing (from .env)
+# Signing (from .env locally, from repository secrets in CI)
 ENTITLEMENTS = entitlements.plist
+ifneq ($(strip $(NOTARY_KEY_PATH)),)
+NOTARY_AUTH = --key "$(NOTARY_KEY_PATH)" --key-id "$(NOTARY_KEY_ID)" --issuer "$(NOTARY_ISSUER_ID)"
+else
+NOTARY_AUTH = --keychain-profile "$(NOTARIZATION_PROFILE)"
+endif
 
 # Colors
 RED = \033[0;31m
@@ -59,7 +64,7 @@ YELLOW = \033[1;33m
 BLUE = \033[0;34m
 NC = \033[0m
 
-.PHONY: all build build-unsigned clean swift-build compile-icon sign-binaries create-app-bundle sign-app notarize verify install create-pkg create-dmg create-cli-zip help check-signing-config
+.PHONY: all build build-unsigned release-signed clean swift-build compile-icon sign-binaries create-app-bundle sign-app notarize verify install create-pkg create-dmg create-cli-zip package-pkg package-dmg package-cli-zip help check-signing-config
 
 all: build
 
@@ -76,6 +81,7 @@ help:
 	@echo "  verify            - Verify signature and notarization"
 	@echo "  install           - Install CLI and App"
 	@echo "  build-unsigned    - Build all unsigned artifacts (.app, .pkg, .dmg, .zip)"
+	@echo "  release-signed    - Build all artifacts signed and notarized"
 	@echo "  create-pkg        - Create .pkg installer"
 	@echo "  create-dmg        - Create .dmg disk image"
 	@echo "  create-cli-zip    - Create CLI-only .zip"
@@ -99,8 +105,8 @@ check-signing-config:
 		echo "$(YELLOW)Create a .env file with your signing credentials$(NC)"; \
 		exit 1; \
 	fi
-	@if [ -z "$(NOTARIZATION_PROFILE)" ]; then \
-		echo "$(RED)Error: NOTARIZATION_PROFILE not set$(NC)"; \
+	@if [ -z "$(NOTARIZATION_PROFILE)" ] && [ -z "$(NOTARY_KEY_PATH)" ]; then \
+		echo "$(RED)Error: set NOTARIZATION_PROFILE or NOTARY_KEY_PATH$(NC)"; \
 		echo "$(YELLOW)Create a .env file with your signing credentials$(NC)"; \
 		exit 1; \
 	fi
@@ -205,7 +211,7 @@ notarize: sign-app
 	@rm -f $(DIST_DIR)/asbmutil-app.zip
 	@ditto -c -k --keepParent $(APP_BUNDLE_PATH) $(DIST_DIR)/asbmutil-app.zip
 	@xcrun notarytool submit $(DIST_DIR)/asbmutil-app.zip \
-		--keychain-profile "$(NOTARIZATION_PROFILE)" \
+		$(NOTARY_AUTH) \
 		--wait
 	@echo "$(BLUE)Stapling notarization ticket...$(NC)"
 	@xcrun stapler staple $(APP_BUNDLE_PATH)
@@ -242,7 +248,29 @@ build-unsigned: swift-build compile-icon create-app-bundle create-pkg create-dmg
 	@echo "  $(DMG_PATH)"
 	@echo "  $(CLI_ZIP_PATH)"
 
-create-pkg: create-app-bundle
+# Signed and notarized release artifacts: .app, .pkg, .dmg and CLI .zip.
+release-signed: build
+	@if [ -z "$(SIGNING_IDENTITY_PKG)" ]; then echo "$(RED)Error: SIGNING_IDENTITY_PKG not set$(NC)"; exit 1; fi
+	@$(MAKE) --no-print-directory package-pkg PKG_SIGN_ARGS='--sign "$(SIGNING_IDENTITY_PKG)" --timestamp'
+	@xcrun notarytool submit $(PKG_PATH) $(NOTARY_AUTH) --wait
+	@xcrun stapler staple $(PKG_PATH)
+	@$(MAKE) --no-print-directory package-dmg
+	@codesign --force --sign "$(SIGNING_IDENTITY_APP)" --timestamp $(DMG_PATH)
+	@xcrun notarytool submit $(DMG_PATH) $(NOTARY_AUTH) --wait
+	@xcrun stapler staple $(DMG_PATH)
+	@$(MAKE) --no-print-directory package-cli-zip
+	@pkgutil --check-signature $(PKG_PATH)
+	@spctl --assess --type install $(PKG_PATH)
+	@codesign --verify --strict --verbose $(SWIFT_CLI)
+	@echo "$(GREEN)Signed release complete$(NC)"
+
+# create-* rebuild what they package; package-* only package what is already built,
+# so release-signed can package the signed bundle without rebuilding it.
+create-pkg: create-app-bundle package-pkg
+create-dmg: create-app-bundle package-dmg
+create-cli-zip: swift-build package-cli-zip
+
+package-pkg:
 	@echo "$(BLUE)Creating installer package...$(NC)"
 	@rm -rf $(PKG_STAGING)
 	@mkdir -p $(PKG_STAGING) $(DIST_DIR)
@@ -254,11 +282,12 @@ create-pkg: create-app-bundle
 		--scripts $(PKG_SCRIPTS_DIR) \
 		--identifier com.github.rodchristiansen.asbmutil.pkg \
 		--version $(VERSION) \
+		$(PKG_SIGN_ARGS) \
 		$(PKG_PATH)
 	@rm -rf $(PKG_STAGING)
 	@echo "$(GREEN)Package created: $(PKG_PATH)$(NC)"
 
-create-dmg: create-app-bundle
+package-dmg:
 	@echo "$(BLUE)Creating disk image...$(NC)"
 	@mkdir -p $(DIST_DIR)
 	@rm -f $(DMG_PATH)
@@ -270,7 +299,7 @@ create-dmg: create-app-bundle
 		$(DMG_PATH)
 	@echo "$(GREEN)Disk image created: $(DMG_PATH)$(NC)"
 
-create-cli-zip: swift-build
+package-cli-zip:
 	@echo "$(BLUE)Creating CLI zip...$(NC)"
 	@mkdir -p $(DIST_DIR)
 	@rm -f $(CLI_ZIP_PATH)
