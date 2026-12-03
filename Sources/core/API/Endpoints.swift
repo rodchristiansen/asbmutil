@@ -24,6 +24,9 @@ public enum Endpoints {
     case webhookDeliveries(String)       // deliveries made for one webhook
     case webhookRedeliveries             // POST: resend an existing delivery
     case webhookPings                    // POST: send a ping event to a webhook
+    case mdmServer(String)               // one device management service
+    case mdmDevices                      // devices enrolled in Apple Device Management service
+    case mdmDeviceDetails(String)
 
     public var path: String {
         switch self {
@@ -40,6 +43,9 @@ public enum Endpoints {
         case .webhookDeliveries(let id): return "/v1/webhooks/\(Self.segment(id))/deliveries"
         case .webhookRedeliveries: return "/v1/webhookDeliveries"
         case .webhookPings: return "/v1/webhookPings"
+        case .mdmServer(let id): return "/v1/mdmServers/\(Self.segment(id))"
+        case .mdmDevices: return "/v1/mdmDevices"
+        case .mdmDeviceDetails(let id): return "/v1/mdmDevices/\(Self.segment(id))/details"
         }
     }
 
