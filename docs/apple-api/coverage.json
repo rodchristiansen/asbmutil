@@ -20,18 +20,20 @@
   ],
   "endpoints": {
     "GET /v1/apps": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Apps",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listApps \u00b7 apps list"
     },
     "GET /v1/apps/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get App Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getApp \u00b7 apps get"
     },
     "GET /v1/auditEvents": {
       "status": "done",
@@ -226,39 +228,44 @@
       "where": "APIClient.addBlueprintLinks(relationship: .users); blueprints link <id> users"
     },
     "GET /v1/configurations": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Configurations",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listConfigurations \u00b7 configurations list"
     },
     "POST /v1/configurations": {
-      "status": "todo",
+      "status": "done",
       "title": "Create a Configuration",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "createConfiguration \u00b7 configurations create"
     },
     "DELETE /v1/configurations/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Delete a Configuration",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "deleteConfiguration \u00b7 configurations delete"
     },
     "GET /v1/configurations/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Configuration Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getConfiguration \u00b7 configurations get"
     },
     "PATCH /v1/configurations/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Update a Configuration",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "updateConfiguration \u00b7 configurations update"
     },
     "GET /v1/mdmDevices": {
       "status": "todo",
@@ -415,18 +422,20 @@
       ]
     },
     "GET /v1/packages": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Packages",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listPackages \u00b7 packages list"
     },
     "GET /v1/packages/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Package Information",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getPackage \u00b7 packages get"
     },
     "GET /v1/userGroups": {
       "status": "todo",

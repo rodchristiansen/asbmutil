@@ -371,6 +371,64 @@ Create a blueprint with a name, an optional description and, optionally, its fir
 ./asbmutil blueprints delete BLUEPRINT_ID --yes
 ```
 
+### Configurations, apps and packages (Apple Business Manager only)
+
+`configurations`, `apps` and `packages` read and manage what the organization has set up in Apple Business Manager. Every subcommand prints JSON on stdout, and all three refuse to run against a School Manager credential, whose API has no such endpoints.
+
+List configurations, optionally of one type, or show one by ID.
+
+```bash
+./asbmutil configurations list --type CUSTOM_SETTING
+```
+
+```bash
+./asbmutil configurations get CONFIGURATION_ID
+```
+
+Apple returns a custom setting's profile base64-encoded. `--save-profile` writes the decoded .mobileconfig to a file.
+
+```bash
+./asbmutil configurations get CONFIGURATION_ID --save-profile Settings.mobileconfig
+```
+
+Create a custom setting from a .mobileconfig or .plist. The file is uploaded base64-encoded under its own name; `--profile-filename` records a different one. `--platforms` takes `macos`, `ios`, `tvos` and `visionos`, comma-separated. `--type` defaults to `CUSTOM_SETTING`.
+
+```bash
+./asbmutil configurations create --name "Wi-Fi Studio" --profile-file Studio.mobileconfig --platforms macos,ios
+```
+
+`update` sends only what you pass: a new name, platforms, or a replacement profile.
+
+```bash
+./asbmutil configurations update CONFIGURATION_ID --profile-file Studio-v2.mobileconfig
+```
+
+`delete` removes a configuration permanently and needs `--yes`.
+
+```bash
+./asbmutil configurations delete CONFIGURATION_ID --yes
+```
+
+List the organization's apps, or only its custom (B2B) apps, and show one by ID.
+
+```bash
+./asbmutil apps list --custom-only
+```
+
+```bash
+./asbmutil apps get APP_ID
+```
+
+List the organization's packages and show one by ID, with its download URL, hash and bundle IDs.
+
+```bash
+./asbmutil packages list
+```
+
+```bash
+./asbmutil packages get PACKAGE_ID
+```
+
 ## Profile System
 
 The profile system allows you to manage credentials for multiple ABM instances:

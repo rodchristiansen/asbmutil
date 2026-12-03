@@ -27,6 +27,9 @@ struct ASBMUtil: AsyncParsableCommand {
             AuditEvents.self,
             Webhooks.self,
             Blueprints.self,
+            Configurations.self,
+            Apps.self,
+            Packages.self,
             // Hidden aliases for backward compatibility
             GetDeviceInfoAlias.self,
             GetDeviceAlias.self,
