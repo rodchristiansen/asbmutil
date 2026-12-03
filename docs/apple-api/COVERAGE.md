@@ -4,7 +4,7 @@ Generated from `docs/apple-api/coverage.json` by `scripts/apple-api-watch.py ren
 
 Latest Apple release on record: **2.8 (Apple Business) - 2026/11/04**.
 
-Done: 58, To do: 6, Skipped: 1
+Done: 64, To do: 0, Skipped: 1
 
 | Endpoint | Apple title | Platforms | Status | Where / note |
 |---|---|---|---|---|
@@ -39,13 +39,13 @@ Done: 58, To do: 6, Skipped: 1
 | `DELETE /v1/configurations/{id}` | Delete a Configuration | AB | Done | deleteConfiguration · configurations delete |
 | `GET /v1/configurations/{id}` | Get Configuration Information | AB | Done | getConfiguration · configurations get |
 | `PATCH /v1/configurations/{id}` | Update a Configuration | AB | Done | updateConfiguration · configurations update |
-| `GET /v1/mdmDevices` | Get Devices Enrolled in Apple Device Management Service | AB | To do |  |
-| `GET /v1/mdmDevices/{id}/details` | Get Details for a Device Enrolled in Apple Device Management Service | AB | To do |  |
+| `GET /v1/mdmDevices` | Get Devices Enrolled in Apple Device Management Service | AB | Done | listMdmEnrolledDevices · mdm-devices list |
+| `GET /v1/mdmDevices/{id}/details` | Get Details for a Device Enrolled in Apple Device Management Service | AB | Done | getMdmEnrolledDeviceDetails · mdm-devices details |
 | `GET /v1/mdmServers` | Get Device Management Services | AB + ASM | Done | listMdmServers · list-mdm-servers, app Servers |
-| `POST /v1/mdmServers` | Create a Device Management Service | AB | To do |  |
-| `DELETE /v1/mdmServers/{id}` | Delete a Device Management Service | AB | To do |  |
-| `GET /v1/mdmServers/{id}` | Get Device Management Service Information | AB + ASM | To do |  |
-| `PATCH /v1/mdmServers/{id}` | Update a Device Management Service | AB | To do |  |
+| `POST /v1/mdmServers` | Create a Device Management Service | AB | Done | createMdmServer · mdm-servers create |
+| `DELETE /v1/mdmServers/{id}` | Delete a Device Management Service | AB | Done | deleteMdmServer · mdm-servers delete |
+| `GET /v1/mdmServers/{id}` | Get Device Management Service Information | AB + ASM | Done | getMdmServer · mdm-servers get |
+| `PATCH /v1/mdmServers/{id}` | Update a Device Management Service | AB | Done | updateMdmServer · mdm-servers update |
 | `GET /v1/mdmServers/{id}/relationships/devices` | Get All Device IDs for a Device Management Service | AB + ASM | Done | listMdmServerDevices · list-devices-servers |
 | `POST /v1/orgDeviceActivities` | Assign or Unassign Devices to a Device Management Service | AB + ASM | Done | createDeviceActivity · assign, unassign, migration, release-devices |
 | `GET /v1/orgDeviceActivities/{id}` | Get Organization Device Activity Information | AB + ASM | Done | activityStatus · batch-status |

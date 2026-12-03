@@ -471,6 +471,48 @@ Organizational units work the same way.
 ./asbmutil org-units members OU_ID
 ```
 
+### Device management services
+
+`mdm-servers` shows and manages device management services; every subcommand prints JSON. Each one takes a server ID or the server's name. `get` works on Apple School Manager and Apple Business Manager; `create`, `update` and `delete` are Apple Business Manager only. The app's Servers view offers the same create, rename and delete.
+
+`get` returns the full record: status, device count, the product families the server is the default for, whether it may release devices, and when and from where it last connected.
+
+```bash
+./asbmutil mdm-servers get "Production MDM"
+```
+
+`create` needs a name and the MDM server's public key certificate, as a .cer (DER) or .pem file. `--allow-disown` lets the server release devices.
+
+```bash
+./asbmutil mdm-servers create --name "Marketing MDM" --certificate marketing-mdm.cer
+```
+
+`update` sends only what you pass: `--name`, a replacement `--certificate`, `--allow-disown` or `--no-allow-disown`, and `--default-for`, a comma-separated list of product families (`APPLE_TV`, `IPAD`, `IPHONE`, `IPOD`, `MAC`, `VISION`, `WATCH`).
+
+```bash
+./asbmutil mdm-servers update "Marketing MDM" --default-for IPAD,IPHONE
+```
+
+`delete` removes a server permanently and needs `--yes`. Apple refuses while devices are still assigned to it, so unassign them first.
+
+```bash
+./asbmutil mdm-servers delete "Marketing MDM" --yes
+```
+
+### Devices enrolled in Apple Device Management (Apple Business Manager only)
+
+`mdm-devices` reads the devices enrolled in Apple's own device management service. `list` returns each device's ID, name, serial number, product family and enrolled user.
+
+```bash
+./asbmutil mdm-devices list
+```
+
+`details` takes an ID from `list` and returns the device's model, platform, OS version, last check-in, FileVault and firewall state, lock, erase and Lost Mode status, storage and network addresses.
+
+```bash
+./asbmutil mdm-devices details ENROLLED_DEVICE_ID
+```
+
 ## Profile System
 
 The profile system allows you to manage credentials for multiple ABM instances:

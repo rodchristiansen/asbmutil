@@ -33,6 +33,8 @@ struct ASBMUtil: AsyncParsableCommand {
             Configurations.self,
             Apps.self,
             Packages.self,
+            MdmServers.self,
+            MdmDevices.self,
             // Hidden aliases for backward compatibility
             GetDeviceInfoAlias.self,
             GetDeviceAlias.self,

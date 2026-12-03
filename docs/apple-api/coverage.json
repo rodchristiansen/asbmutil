@@ -268,18 +268,20 @@
       "where": "updateConfiguration \u00b7 configurations update"
     },
     "GET /v1/mdmDevices": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Devices Enrolled in Apple Device Management Service",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "listMdmEnrolledDevices \u00b7 mdm-devices list"
     },
     "GET /v1/mdmDevices/{id}/details": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Details for a Device Enrolled in Apple Device Management Service",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "getMdmEnrolledDeviceDetails \u00b7 mdm-devices details"
     },
     "GET /v1/mdmServers": {
       "status": "done",
@@ -291,33 +293,37 @@
       "where": "listMdmServers \u00b7 list-mdm-servers, app Servers"
     },
     "POST /v1/mdmServers": {
-      "status": "todo",
+      "status": "done",
       "title": "Create a Device Management Service",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "createMdmServer \u00b7 mdm-servers create"
     },
     "DELETE /v1/mdmServers/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Delete a Device Management Service",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "deleteMdmServer \u00b7 mdm-servers delete"
     },
     "GET /v1/mdmServers/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Get Device Management Service Information",
       "platforms": [
         "business",
         "school"
-      ]
+      ],
+      "where": "getMdmServer \u00b7 mdm-servers get"
     },
     "PATCH /v1/mdmServers/{id}": {
-      "status": "todo",
+      "status": "done",
       "title": "Update a Device Management Service",
       "platforms": [
         "business"
-      ]
+      ],
+      "where": "updateMdmServer \u00b7 mdm-servers update"
     },
     "GET /v1/mdmServers/{id}/relationships/devices": {
       "status": "done",
