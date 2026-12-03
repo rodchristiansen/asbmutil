@@ -4,7 +4,7 @@ Generated from `docs/apple-api/coverage.json` by `scripts/apple-api-watch.py ren
 
 Latest Apple release on record: **2.8 (Apple Business) - 2026/11/04**.
 
-Done: 10, To do: 54, Skipped: 1
+Done: 18, To do: 46, Skipped: 1
 
 | Endpoint | Apple title | Platforms | Status | Where / note |
 |---|---|---|---|---|
@@ -65,14 +65,14 @@ Done: 10, To do: 54, Skipped: 1
 | `GET /v1/userGroups/{id}/relationships/users` | Get User IDs for a User Group | AB | To do |  |
 | `GET /v1/users` | Get Users | AB | To do |  |
 | `GET /v1/users/{id}` | Get User Information | AB | To do |  |
-| `POST /v1/webhookDeliveries` | Create a WebhookDelivery | AB | To do |  |
-| `POST /v1/webhookPings` | Create a WebhookPing | AB | To do |  |
-| `GET /v1/webhooks` | Get Webhooks | AB | To do |  |
-| `POST /v1/webhooks` | Create a Webhook | AB | To do |  |
-| `DELETE /v1/webhooks/{id}` | Delete a Webhook | AB | To do |  |
-| `GET /v1/webhooks/{id}` | Get Webhook Information | AB | To do |  |
-| `PATCH /v1/webhooks/{id}` | Update a Webhook | AB | To do |  |
-| `GET /v1/webhooks/{id}/deliveries` | Get All Deliveries for a Webhook | AB | To do |  |
+| `POST /v1/webhookDeliveries` | Create a WebhookDelivery | AB | Done | redeliverWebhookDelivery · webhooks redeliver |
+| `POST /v1/webhookPings` | Create a WebhookPing | AB | Done | pingWebhook · webhooks ping |
+| `GET /v1/webhooks` | Get Webhooks | AB | Done | listWebhooks · webhooks list |
+| `POST /v1/webhooks` | Create a Webhook | AB | Done | createWebhook · webhooks create |
+| `DELETE /v1/webhooks/{id}` | Delete a Webhook | AB | Done | deleteWebhook · webhooks delete |
+| `GET /v1/webhooks/{id}` | Get Webhook Information | AB | Done | getWebhook · webhooks get |
+| `PATCH /v1/webhooks/{id}` | Update a Webhook | AB | Done | updateWebhook · webhooks update |
+| `GET /v1/webhooks/{id}/deliveries` | Get All Deliveries for a Webhook | AB | Done | listWebhookDeliveries · webhooks deliveries |
 
 ## Releases on record
 

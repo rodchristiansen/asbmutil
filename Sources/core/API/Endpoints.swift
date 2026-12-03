@@ -19,6 +19,11 @@ public enum Endpoints {
     case appleCare(String)               // API 1.3: AppleCare coverage for a device
     case activationLockStatus(String)    // Activation Lock state and kind for a device
     case auditEvents                     // API 2.0: organization audit events
+    case webhooks                        // API 2.8: webhook subscriptions
+    case webhook(String)
+    case webhookDeliveries(String)       // deliveries made for one webhook
+    case webhookRedeliveries             // POST: resend an existing delivery
+    case webhookPings                    // POST: send a ping event to a webhook
 
     public var path: String {
         switch self {
@@ -30,6 +35,16 @@ public enum Endpoints {
         case .appleCare(let deviceId): return "/v1/orgDevices/\(deviceId)/appleCareCoverage"
         case .activationLockStatus(let serial): return "/v1/orgDevices/\(serial)/activationLockStatus"
         case .auditEvents: return "/v1/auditEvents"
+        case .webhooks: return "/v1/webhooks"
+        case .webhook(let id): return "/v1/webhooks/\(Self.segment(id))"
+        case .webhookDeliveries(let id): return "/v1/webhooks/\(Self.segment(id))/deliveries"
+        case .webhookRedeliveries: return "/v1/webhookDeliveries"
+        case .webhookPings: return "/v1/webhookPings"
         }
+    }
+
+    /// Percent-encode an opaque ID for use as one path segment.
+    private static func segment(_ id: String) -> String {
+        id.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(.init(charactersIn: "-._~"))) ?? id
     }
 }

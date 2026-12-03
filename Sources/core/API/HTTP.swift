@@ -1,6 +1,6 @@
 import Foundation
 
-public enum HTTPMethod: String, Sendable { case GET, POST }
+public enum HTTPMethod: String, Sendable { case GET, POST, PATCH, DELETE }
 
 public struct Request<T: Decodable>: Sendable {
     public let method: HTTPMethod

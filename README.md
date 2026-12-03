@@ -22,6 +22,7 @@ Get devices info, assign/unassign MDM servers, and resolve device-to-server assi
 * **NEW**: Activation Lock state via `activation-lock` — whether each device is locked, and whether it is an MDM lock (bypass code escrowed) or a user lock (needs the owner)
 * **NEW (API 1.6 School / 2.3 Business)**: Headless device management service migration — `assign --migration-deadline` schedules a no-erase MDM migration with a deadline, `update-migration-deadline` moves it, `cancel-migration` stops it, and `migration-status` reads each device's `isMdmMigrationCapable` / `mdmMigrationStatus` / `mdmMigrationDeadlineDateTime`
 * **NEW (API 2.4, Apple Business Manager only)**: `release-devices` removes devices from the organization
+* **NEW (API 2.8, Apple Business Manager only)**: Webhooks via `webhooks` — create, list, update and delete the webhooks Apple calls when a device's attributes, migration details, assigned server or AppleCare coverage change, send test pings, and list or resend deliveries
 * **NEW (API 2.0, Apple Business Manager only)**: Organization audit events via `audit-events` — query device/server moves and other org changes by time range and type (e.g. migration verification via `DEVICE_ASSIGNED_TO_SERVER`), in the CLI and the app's Audit Events view
 * **NEW (API 1.5)**: MAC addresses support multiple values (array format) for devices with multiple network interfaces
 * **NEW (API 1.4)**: Wi-Fi, Bluetooth, and built-in Ethernet MAC addresses for macOS
@@ -264,6 +265,60 @@ The primary use is migration verification: after reassigning devices, confirm ea
 
 ```bash
 ./asbmutil audit-events --start 2026-06-01T00:00:00Z --end 2026-06-14T23:59:59Z --subject-id P8R2K47NF5X9
+```
+
+### Webhooks (API 2.8, Apple Business Manager only)
+
+`webhooks` manages the webhooks Apple calls when something about a device changes. A webhook subscribes to one or more event types: `ORG_DEVICE_ATTRIBUTE_CHANGED`, `ORG_DEVICE_ATTRIBUTE_MIGRATION_DETAILS_CHANGED`, `ORG_DEVICE_RELATIONSHIP_ASSIGNED_SERVER_CHANGED` and `ORG_DEVICE_RELATIONSHIP_WARRANTY_CHANGED`. Every subcommand prints JSON on stdout. Webhooks are part of the Apple Business API (2.8+); the School Manager API has no such endpoint, so the command refuses to run against a School Manager credential.
+
+Create a webhook with a name, an HTTPS URL, the events it receives and a shared secret. Apple never returns the secret. To keep it out of shell history, pass it with `--secret-file`, where `-` reads stdin; `--secret` also works and is redacted from the log. Add `--disabled` to create it switched off.
+
+```bash
+./asbmutil webhooks create --name "Inventory sync" --url https://hooks.example.com/abm --events ORG_DEVICE_RELATIONSHIP_ASSIGNED_SERVER_CHANGED,ORG_DEVICE_ATTRIBUTE_CHANGED --secret-file secret.txt
+```
+
+List the organization's webhooks, or show one by ID.
+
+```bash
+./asbmutil webhooks list
+```
+
+```bash
+./asbmutil webhooks get WEBHOOK_ID
+```
+
+`update` sends only the attributes you pass; Apple keeps the rest. `--events` replaces the whole list. `--enable` and `--disable` switch the webhook on or off.
+
+```bash
+./asbmutil webhooks update WEBHOOK_ID --disable
+```
+
+```bash
+./asbmutil webhooks update WEBHOOK_ID --events ORG_DEVICE_RELATIONSHIP_WARRANTY_CHANGED --secret-file new-secret.txt
+```
+
+`ping` sends a test event to the webhook URL. The ping shows up as a delivery whose event has `isPingEvent` set.
+
+```bash
+./asbmutil webhooks ping WEBHOOK_ID
+```
+
+`deliveries` lists the attempts Apple made for a webhook, with the state (`SUCCEEDED`, `FAILED` or `PENDING`), the HTTP status and body your endpoint returned, and any error. Filter by `--state`, and by creation time with `--since` and `--before` (ISO 8601 UTC). `--include-event` adds each delivery's event type and payload.
+
+```bash
+./asbmutil webhooks deliveries WEBHOOK_ID --state FAILED --since 2026-11-01T00:00:00Z --include-event
+```
+
+`redeliver` resends a delivery by its delivery ID; Apple records the resend as a new delivery with `redelivery` set.
+
+```bash
+./asbmutil webhooks redeliver DELIVERY_ID
+```
+
+`delete` removes a webhook permanently and needs `--yes`.
+
+```bash
+./asbmutil webhooks delete WEBHOOK_ID --yes
 ```
 
 ## Profile System
